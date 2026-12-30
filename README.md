@@ -10,6 +10,17 @@
 4. 看到「已连接」后，向机器人私发 `/bot-ping`，应返回 `Pong！机器人在线。`。再发一句普通文字测试模型。群聊需在控制台开启并在群中 @ 机器人。
 5. 关闭面板不影响后台收发。修改设置前先断开。主动断开、重载插件或退出 PI-Desktop 后，需重新填写 AppSecret 并连接。临时断网会自动退避重试，能恢复时沿用网关会话。
 
+## 获取安装包
+
+`dist/` 中的 `local.pi-qqbot-0.2.0.piplug.gz.b64.part0~part2` 是安装包的 gzip+base64 分片（GitHub 不直接接受二进制文件上传）。下载三个分片后合并解码即可还原安装包：
+
+```bash
+cat local.pi-qqbot-0.2.0.piplug.gz.b64.part* | base64 -d | gunzip > local.pi-qqbot-0.2.0.piplug
+# 校验：sha256 应为 aa61dfaaf1661879a0f1cee8374c81650a16fba59380d3457e7c16d207356dae
+```
+
+不使用分片时，也可以直接克隆源码，用 PI-Desktop 的 PluginCheck / PluginPack 校验并打包。
+
 ## 访问控制与指令
 
 - 私聊按用户 OpenID、群聊按群 OpenID 判定，白名单每类最多 200 个，一行一个；不是 QQ 号或群号。空白名单拒绝全部。可先用空名单连接，请目标用户发消息，或在目标群 @ 机器人，在「最近事件」复制对应的 OpenID，核对身份后断开、填入并重新连接。断开时会清空事件。
