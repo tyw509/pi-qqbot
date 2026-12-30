@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "local.pi-qqbot",
+  "name": "QQ 聊天机器人",
+  "version": "0.2.0",
+  "description": "连接 QQ 官方机器人网关，用 PI-Desktop 的模型回复私聊与群聊 @ 消息。",
+  "main": "main.js",
+  "ui": { "panel": "renderer/index.html", "title": "QQ 聊天机器人" },
+  "contributes": {
+    "commands": [{ "id": "pi-qqbot.open", "title": "QQ 聊天机器人：打开控制台", "keywords": ["qqbot", "pi-qqbot", "QQ"] }],
+    "services": [{ "id": "pi-qqbot-gateway", "label": "QQ 消息连接" }]
+  },
+  "permissions": ["ui.panel", "background.service", "net.fetch", "net.websocket", "models.list", "agent.complete"],
+  "net": { "domains": ["api.bot.qq.com", "*.bot.qq.com", "*.sgroup.qq.com"] },
+  "activationEvents": ["onStartup", "onCommand:pi-qqbot.open"]
+}
